@@ -1,40 +1,34 @@
 # XFarma AI - Smart Farmer Assistant
 
-A professional, full-stack AI-powered web application designed for farmers to detect crop diseases, receive fertilizer recommendations, view market prices, and get intelligent weather advisory.
+XFarma AI is a full-stack agricultural assistant web application designed for farmers to detect crop diseases, receive fertilizer recommendations, view market prices, and get weather-based guidance.
 
 ## Features
 
-- **🌿 Crop Disease Detection**: Upload leaf images to diagnose diseases using AI (Convolutional Neural Networks).
-- **🌱 Fertilizer Guide**: Rule-based smart fertilizer recommendations.
-- **📈 Market Price Prediction**: 7-day trend forecasts using Scikit-Learn Regression models.
-- **🌦️ Smart Weather**: Hyper-local weather advisory tailored to farming.
-- **🎤 Multilingual Voice Assistant**: Navigate features hands-free using Web Speech API (supports Hindi & English commands).
+- Crop disease detection using AI-based image analysis
+- Fertilizer guidance for common crop needs
+- Market price insights and forecasting
+- Weather-based advisory for farming decisions
+- Multilingual support for Hindi and English
 
-## Technology Stack
+## Tech Stack
 
-- **Frontend**: React.js (Vite), React Router, Chart.js, Lucide Icons, Modern Vanilla CSS Toolkit.
-- **Backend**: Python Flask, TensorFlow/Keras (CNN Model), Scikit-Learn (Regression Model), Pandas, Numpy.
+- Frontend: React, Vite, Tailwind CSS
+- Backend: Python, Flask
+- ML: TensorFlow/Keras, Scikit-Learn, Pandas, NumPy
 
 ## Getting Started
 
-### 1. Backend Setup
+### Backend Setup
 
 ```bash
 cd backend
 python -m venv venv
-
-# Windows
 venv\Scripts\activate
-
-# Mac/Linux
-source venv/bin/activate
-
 pip install -r requirements.txt
 python app.py
 ```
-> **Note**: If TensorFlow is not available, the backend automatically enters "fallback mock" mode allowing UI testing without heavy ML libraries.
 
-### 2. Frontend Setup
+### Frontend Setup
 
 ```bash
 cd frontend
@@ -42,9 +36,20 @@ npm install
 npm run dev
 ```
 
-### 3. ML Models Documentation
+### ML Models
 
-The `ml-model` directory contains scripts `train_disease.py` and `train_price.py`. Run these scripts inside the activated backend virtual environment to generate new `.h5` and `.pkl` models which the Flask app will automatically load upon restart.
+The ml-model folder contains training scripts for disease and price prediction. These scripts can be used to generate new model files for the backend.
 
----
-*Designed for accessibility, premium aesthetic, and real-world farm deployment.*
+## Environment Variables
+
+Create a backend/.env file and add any required API keys, for example:
+
+```env
+OPENWEATHER_API_KEY=your_key_here
+GEMINI_API_KEY=your_key_here
+```
+
+## Notes
+
+- Do not commit secret keys or local environment files to GitHub.
+- The backend can fall back to mock responses if heavy ML dependencies are unavailable.
