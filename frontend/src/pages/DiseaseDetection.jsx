@@ -107,11 +107,14 @@ const DiseaseDetection = () => {
     formData.append('image', image);
     formData.append('crop', selectedCrop.id);
 
-    try {
-      const res = await fetch('http://localhost:5000/api/detect', {
-        method: 'POST',
-        body: formData,
-      });
+    const API = import.meta.env.VITE_API_URL;
+
+try {
+  const res = await fetch(`${API}/api/detect`, {
+    method: "POST",
+    body: formData,
+  });
+      
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.error || `Server error (${res.status})`);
